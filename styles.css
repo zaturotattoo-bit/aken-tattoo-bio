@@ -1,0 +1,454 @@
+:root {
+  --bg-dark: #0a0a09;
+  --bg-surface: rgba(20, 19, 17, 0.84);
+  --bg-surface-hover: rgba(30, 28, 24, 0.96);
+  --amber: #ff9900;
+  --amber-bright: #ffb833;
+  --amber-deep: #d97800;
+  --amber-border: rgba(255, 153, 0, 0.42);
+  --amber-glow: rgba(255, 153, 0, 0.26);
+  --text-light: #f5f4f0;
+  --text-muted: #a29e95;
+  --line-subtle: rgba(255, 255, 255, 0.14);
+  --radius-card: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.75rem 1.2rem 2.5rem;
+  position: relative;
+}
+
+/* Textura urbana de asfalto/grano sutil */
+.bg-texture {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(255, 153, 0, 0.035) 1px, transparent 0),
+    radial-gradient(circle at 22% 76%, rgba(255, 153, 0, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 82% 28%, rgba(255, 153, 0, 0.05) 0%, transparent 38%);
+  background-size: 20px 20px, 33px 33px, 100% 100%, 100% 100%;
+  background-position: 0 0, 11px 11px, 0 0, 0 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-vignette {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 153, 0, 0.16) 0%, transparent 52%),
+    radial-gradient(circle at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.82) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+}
+
+/* Cabecera y Brochazo Grafiti */
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 205px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paint-splash {
+  position: absolute;
+  width: 106%;
+  max-width: 445px;
+  height: auto;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 14px 30px rgba(255, 153, 0, 0.24));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.logo-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 315px;
+  min-height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+}
+
+.studio-logo {
+  max-width: 100%;
+  max-height: 155px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+
+/* Respaldo tipográfico mientras subes assets/logo.png */
+.logo-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+  transform: rotate(-3deg);
+  text-shadow: 0 5px 14px rgba(0, 0, 0, 0.42);
+}
+
+.fallback-main {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 4.9rem;
+  letter-spacing: 0.05em;
+  color: #090908;
+  -webkit-text-stroke: 2px #f5f4f0;
+}
+
+.fallback-sub {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.14em;
+  color: #090908;
+  margin-top: 2px;
+}
+
+.logo-stage.no-logo .studio-logo {
+  display: none;
+}
+
+.logo-stage.no-logo .logo-fallback {
+  display: flex;
+}
+
+/* Insignia de estado estilo HUD */
+.status-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.38rem;
+  margin-top: 0.35rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(15, 14, 12, 0.92);
+  border: 1px solid var(--amber-border);
+  box-shadow: 0 0 18px rgba(255, 153, 0, 0.14);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+.location-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.67rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+/* Botones */
+.actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-card);
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--amber-bright);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+/* Botón Principal: Descargar App Ink Point */
+.btn-primary {
+  background: linear-gradient(135deg, var(--amber-bright) 0%, var(--amber) 52%, var(--amber-deep) 100%);
+  color: #0b0b0a;
+  border: 1px solid #ffd47a;
+  box-shadow:
+    0 12px 30px var(--amber-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  animation-delay: 0.1s;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(255, 153, 0, 0.36);
+}
+
+.btn-primary .btn-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(11, 11, 10, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #0b0b0a;
+}
+
+.btn-primary .btn-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.52rem;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: #0b0b0a;
+}
+
+.btn-primary .btn-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(11, 11, 10, 0.84);
+  margin-top: 2px;
+}
+
+.btn-primary .btn-arrow {
+  color: #0b0b0a;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Separador */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0.3rem 0 0.05rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  opacity: 0;
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-subtle);
+}
+
+/* Tarjetas modulares de WhatsApp */
+.artists-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.btn-artist {
+  background: linear-gradient(180deg, rgba(24, 23, 21, 0.88) 0%, rgba(16, 15, 13, 0.92) 100%);
+  border: 1px solid var(--amber-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+/* Brillo cálido inferior sutil al estilo HUD */
+.btn-artist::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 153, 0, 0.85), transparent);
+  box-shadow: 0 0 14px 2px rgba(255, 153, 0, 0.35);
+  pointer-events: none;
+}
+
+.btn-artist:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--amber);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.52),
+    0 0 22px rgba(255, 153, 0, 0.16);
+}
+
+.btn-artist .btn-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--amber);
+  filter: drop-shadow(0 0 8px rgba(255, 153, 0, 0.35));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+}
+
+.btn-role-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.btn-artist .btn-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.65rem;
+  letter-spacing: 0.04em;
+  line-height: 1.02;
+  color: var(--text-light);
+}
+
+.btn-artist .btn-sub {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.btn-artist .btn-arrow {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-artist:hover .btn-arrow {
+  color: var(--amber);
+  transform: translate(2px, -2px);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes shimmer {
+  0%, 72% {
+    left: -120%;
+  }
+  92%, 100% {
+    left: 145%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-header,
+  .btn,
+  .divider,
+  .status-dot,
+  .btn-primary::after {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

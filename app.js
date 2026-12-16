@@ -1,0 +1,104 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const {
+    studioTitleMain,
+    studioTitleSub,
+    statusBadge,
+    locationTag,
+    logoPath,
+    appDownload,
+    artists
+  } = STUDIO_CONFIG;
+
+  // Textos del estudio
+  document.title = `${studioTitleMain} ${studioTitleSub} | Link in Bio`;
+  document.getElementById("fallbackMain").textContent = studioTitleMain;
+  document.getElementById("fallbackSub").textContent = studioTitleSub;
+  document.getElementById("statusBadge").textContent = statusBadge;
+  document.getElementById("locationTag").textContent = locationTag;
+
+  // Carga segura del logo con respaldo tipográfico automático (sin flash de imagen rota)
+  const logoStage = document.getElementById("logoStage");
+  const logoImg = document.getElementById("studioLogo");
+
+  if (logoPath) {
+    logoImg.addEventListener("load", () => {
+      if (logoImg.naturalWidth > 0) {
+        logoStage.classList.remove("no-logo");
+      }
+    });
+
+    logoImg.addEventListener("error", () => {
+      logoStage.classList.add("no-logo");
+    });
+
+    logoImg.src = logoPath;
+
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      logoStage.classList.remove("no-logo");
+    }
+  }
+
+  // Botón principal de descarga de App Ink Point
+  const appBtn = document.getElementById("appDownloadBtn");
+  appBtn.href = appDownload.url;
+  document.getElementById("appBtnLabel").textContent = appDownload.label;
+  document.getElementById("appBtnSublabel").textContent = appDownload.sublabel;
+
+  // Ícono oficial de WhatsApp (burbuja con auricular)
+  const whatsappIconSVG = `
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.019c0 1.765.462 3.488 1.339 5.008L2 22l5.098-1.337a9.973 9.973 0 0 0 4.933 1.302h.004c5.524 0 10.019-4.494 10.019-10.019A9.96 9.96 0 0 0 19.12 4.93 9.95 9.95 0 0 0 12.031 2zm0 18.273h-.003a8.268 8.268 0 0 1-4.219-1.157l-.302-.179-3.025.793.807-2.949-.197-.313a8.245 8.245 0 0 1-1.266-4.449c0-4.566 3.715-8.28 8.283-8.28 2.212 0 4.291.862 5.854 2.428a8.234 8.234 0 0 1 2.422 5.858c-.002 4.566-3.717 8.248-8.353 8.248zm4.544-6.205c-.249-.125-1.474-.727-1.702-.81-.229-.083-.395-.125-.561.125-.166.249-.644.81-.79.977-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.387-1.726-.145-.249-.015-.384.109-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.351-.769-1.85-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.229.249-.873.852-.873 2.078 0 1.226.893 2.411 1.018 2.577.125.166 1.758 2.685 4.259 3.765.595.257 1.06.41 1.422.525.598.19 1.142.163 1.572.099.48-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.229-.166-.478-.291z"/>
+    </svg>
+  `;
+
+  const arrowIconSVG = `
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="8 7 17 7 17 16" />
+    </svg>
+  `;
+
+  const artistsContainer = document.getElementById("artistsContainer");
+
+  artists.forEach((artist, index) => {
+    const cleanPhone = artist.phone.replace(/\D/g, "");
+    const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(artist.message)}`;
+
+    const link = document.createElement("a");
+    link.href = waUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "btn btn-artist";
+    link.style.animationDelay = `${0.26 + index * 0.08}s`;
+
+    const iconSpan = document.createElement("span");
+    iconSpan.className = "btn-icon";
+    iconSpan.setAttribute("aria-hidden", "true");
+    iconSpan.innerHTML = whatsappIconSVG;
+
+    const textSpan = document.createElement("span");
+    textSpan.className = "btn-text";
+
+    const roleSpan = document.createElement("span");
+    roleSpan.className = "btn-role-tag";
+    roleSpan.textContent = artist.roleTag;
+
+    const titleSpan = document.createElement("span");
+    titleSpan.className = "btn-title";
+    titleSpan.textContent = artist.name;
+
+    const subSpan = document.createElement("span");
+    subSpan.className = "btn-sub";
+    subSpan.textContent = artist.sublabel;
+
+    textSpan.append(roleSpan, titleSpan, subSpan);
+
+    const arrowSpan = document.createElement("span");
+    arrowSpan.className = "btn-arrow";
+    arrowSpan.setAttribute("aria-hidden", "true");
+    arrowSpan.innerHTML = arrowIconSVG;
+
+    link.append(iconSpan, textSpan, arrowSpan);
+    artistsContainer.appendChild(link);
+  });
+});
