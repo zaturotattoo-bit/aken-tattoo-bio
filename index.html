@@ -5,20 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AKEN Tattoo - Studio | Link in Bio</title>
   <meta name="description" content="Descarga la app Ink Point y cotiza tu próximo tatuaje por WhatsApp en AKEN Tattoo Studio." />
-  <meta name="theme-color" content="#0a0a09" />
+  <meta name="theme-color" content="#070706" />
 
-  <!-- Open Graph para compartir en Instagram, WhatsApp y redes -->
+  <!-- Open Graph / Twitter Card para compartir en WhatsApp e Instagram -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AKEN Tattoo - Studio | Agenda Abierta" />
   <meta property="og:description" content="Descarga la app Ink Point y cotiza tu próximo tatuaje directamente por WhatsApp." />
+  <meta property="og:image" content="./assets/hero-aken.jpg" />
   <meta property="og:locale" content="es_VE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AKEN Tattoo - Studio | Agenda Abierta" />
+  <meta name="twitter:description" content="Descarga la app Ink Point y cotiza tu próximo tatuaje directamente por WhatsApp." />
+  <meta name="twitter:image" content="./assets/hero-aken.jpg" />
 
-  <!-- Favicon SVG ligero -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a09'/%3E%3Cpath d='M8 44L56 16L58 26L10 52Z' fill='%23ff9900'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='34' fill='%230a0a09' stroke='%23f5f4f0' stroke-width='2.5'%3EA%3C/text%3E%3C/svg%3E"
-  />
+  <!-- Favicon e ícono de acceso directo móvil -->
+  <link rel="icon" type="image/png" href="./assets/ink-point-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/ink-point-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,71 +31,25 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Textura urbana y viñeta de fondo -->
+  <!-- Textura urbana mate + grano + viñeta -->
   <div class="bg-texture" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
   <div class="bg-vignette" aria-hidden="true"></div>
 
   <main class="container">
-    <!-- Cabecera con brochazo grafiti ámbar/naranja y logo editable -->
+    <!-- Cabecera con el arte superior oficial de AKEN -->
     <header class="hero-header">
-      <div class="splash-wrapper">
-        <!-- Brochazo urbano SVG con chorreados y salpicaduras -->
-        <svg class="paint-splash" viewBox="0 0 520 310" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="akenAmber" x1="35" y1="30" x2="475" y2="255" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFBE2E" />
-              <stop offset="50%" stop-color="#FF9900" />
-              <stop offset="100%" stop-color="#D97000" />
-            </linearGradient>
-            <radialGradient id="sprayGlow" cx="50%" cy="46%" r="50%">
-              <stop offset="0%" stop-color="#FFAA1A" stop-opacity="0.48" />
-              <stop offset="60%" stop-color="#FF8C00" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#FF8C00" stop-opacity="0" />
-            </radialGradient>
-          </defs>
+      <div class="hero-visual no-hero-art" id="heroVisual">
+        <img
+          id="heroArtImg"
+          alt="AKEN Tattoo Studio"
+          class="hero-art-img"
+        />
 
-          <!-- Halo de spray difuso -->
-          <ellipse cx="260" cy="142" rx="235" ry="105" fill="url(#sprayGlow)" />
-
-          <!-- Trazos principales cruzados estilo brochazo/grafiti -->
-          <path d="M98 78C178 44 268 18 338 22C352 23 356 38 336 47C264 78 182 108 108 118C88 121 78 86 98 78Z" fill="url(#akenAmber)" opacity="0.92" />
-          <path d="M46 112C155 76 322 46 468 58C486 60 492 80 468 92C352 122 184 146 36 168C16 171 20 121 46 112Z" fill="url(#akenAmber)" />
-          <path d="M24 182C148 144 340 110 488 118C506 119 504 152 476 162C340 186 182 214 42 232C14 236 6 188 24 182Z" fill="url(#akenAmber)" />
-          <path d="M126 226C218 196 328 176 426 182C440 183 436 206 416 212C322 232 224 252 136 264C116 267 108 232 126 226Z" fill="url(#akenAmber)" opacity="0.94" />
-
-          <!-- Chorreados de pintura -->
-          <path d="M110 218V296C110 303 99 303 99 296V222L110 218Z" fill="#FF9900" />
-          <path d="M130 214V268C130 274 122 274 122 268V217L130 214Z" fill="#E67E00" />
-          <path d="M196 238V274C196 279 189 279 189 274V241L196 238Z" fill="#FF9900" />
-          <path d="M410 176V234C410 240 402 240 402 234V180L410 176Z" fill="#FF9900" />
-          <path d="M428 172V214C428 219 422 219 422 214V175L428 172Z" fill="#DF7800" />
-
-          <!-- Salpicaduras y gotas de spray -->
-          <circle cx="486" cy="96" r="5" fill="#FFBE2E" />
-          <circle cx="502" cy="112" r="3" fill="#FF9900" />
-          <circle cx="468" cy="40" r="4" fill="#FFBE2E" />
-          <circle cx="484" cy="30" r="2.5" fill="#FF9900" />
-          <circle cx="52" cy="64" r="4.5" fill="#FFBE2E" />
-          <circle cx="38" cy="52" r="2.5" fill="#FF9900" />
-          <circle cx="24" cy="136" r="4" fill="#FFBE2E" />
-          <circle cx="72" cy="248" r="3.5" fill="#FF9900" />
-          <circle cx="152" cy="40" r="3" fill="#FFBE2E" />
-          <circle cx="446" cy="212" r="4" fill="#E67E00" />
-          <circle cx="462" cy="202" r="2.2" fill="#FFBE2E" />
-        </svg>
-
-        <!-- Contenedor del Logo Editable (inicia en respaldo sin flash de imagen rota) -->
-        <div class="logo-stage no-logo" id="logoStage">
-          <img
-            id="studioLogo"
-            alt="AKEN Tattoo Studio"
-            class="studio-logo"
-          />
-          <!-- Respaldo tipográfico mientras subes el archivo assets/logo.png -->
-          <div class="logo-fallback" id="logoFallback">
-            <span class="fallback-main" id="fallbackMain">AKEN</span>
-            <span class="fallback-sub" id="fallbackSub">TATTOO - STUDIO</span>
-          </div>
+        <!-- Respaldo tipográfico en caso de que falte la imagen -->
+        <div class="hero-fallback" id="heroFallback">
+          <span class="fallback-main" id="fallbackMain">AKEN</span>
+          <span class="fallback-sub" id="fallbackSub">TATTOO - STUDIO</span>
         </div>
       </div>
 
@@ -104,39 +60,43 @@
           <span id="statusBadge">AGENDA ABIERTA</span>
           <span class="status-dot" aria-hidden="true"></span>
         </div>
-        <span class="location-tag" id="locationTag">ESTUDIO URBANO</span>
+        <span class="location-tag" id="locationTag" hidden></span>
       </div>
     </header>
 
     <!-- Sección de enlaces -->
     <section class="actions-stack" aria-label="Enlaces principales">
-      <!-- Botón Principal: Descargar App Ink Point -->
-      <a
-        id="appDownloadBtn"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-primary"
-      >
-        <span class="btn-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="6" y="2" width="12" height="20" rx="2.5" />
-            <path d="M12 7v7" />
-            <polyline points="9 11 12 14 15 11" />
-            <line x1="10" y1="18.5" x2="14" y2="18.5" />
-          </svg>
-        </span>
-        <span class="btn-text">
-          <span class="btn-title" id="appBtnLabel">DESCARGAR APP INK POINT</span>
-          <span class="btn-sub" id="appBtnSublabel">Acumula puntos, rangos y recompensas</span>
-        </span>
-        <span class="btn-arrow" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7" />
-            <polyline points="8 7 17 7 17 16" />
-          </svg>
-        </span>
-      </a>
+      <!-- Bloque Principal: Descargar App Ink Point -->
+      <div class="primary-action-group">
+        <a
+          id="appDownloadBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          <span class="btn-icon app-icon-wrap" id="appIconWrap" aria-hidden="true">
+            <img id="appIconImg" alt="" class="app-icon-img" hidden />
+            <svg id="appIconFallback" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2.5" />
+              <path d="M12 7v7" />
+              <polyline points="9 11 12 14 15 11" />
+              <line x1="10" y1="18.5" x2="14" y2="18.5" />
+            </svg>
+          </span>
+          <span class="btn-text">
+            <span class="btn-title" id="appBtnLabel">DESCARGAR APP INK POINT</span>
+            <span class="btn-sub" id="appBtnSublabel">Acumula puntos, rangos y recompensas</span>
+          </span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="8 7 17 7 17 16" />
+            </svg>
+          </span>
+        </a>
+        <p class="app-hint" id="appHint" hidden></p>
+      </div>
 
       <!-- Separador -->
       <div class="divider">
@@ -146,6 +106,21 @@
       <!-- Tarjetas modulares de WhatsApp para los tatuadores -->
       <div id="artistsContainer" class="artists-list"></div>
     </section>
+
+    <!-- Pie discreto + botón de compartir -->
+    <footer class="site-footer">
+      <button type="button" id="shareBtn" class="share-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+        <span id="shareBtnLabel">Compartir enlace</span>
+      </button>
+      <span class="footer-brand" id="footerBrand">© AKEN TATTOO STUDIO</span>
+    </footer>
   </main>
 
   <script src="config.js"></script>

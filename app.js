@@ -4,7 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
     studioTitleSub,
     statusBadge,
     locationTag,
-    logoPath,
+    footerText,
+    heroImagePath,
     appDownload,
     artists
   } = STUDIO_CONFIG;
@@ -14,35 +15,83 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("fallbackMain").textContent = studioTitleMain;
   document.getElementById("fallbackSub").textContent = studioTitleSub;
   document.getElementById("statusBadge").textContent = statusBadge;
-  document.getElementById("locationTag").textContent = locationTag;
 
-  // Carga segura del logo con respaldo tipográfico automático (sin flash de imagen rota)
-  const logoStage = document.getElementById("logoStage");
-  const logoImg = document.getElementById("studioLogo");
+  const locationEl = document.getElementById("locationTag");
+  if (locationTag && locationTag.trim()) {
+    locationEl.textContent = locationTag;
+    locationEl.hidden = false;
+  } else {
+    locationEl.hidden = true;
+  }
 
-  if (logoPath) {
-    logoImg.addEventListener("load", () => {
-      if (logoImg.naturalWidth > 0) {
-        logoStage.classList.remove("no-logo");
+  const footerBrand = document.getElementById("footerBrand");
+  if (footerText) {
+    footerBrand.textContent = footerText;
+  }
+
+  // Carga segura del arte superior (sin flash de imagen rota)
+  const heroVisual = document.getElementById("heroVisual");
+  const heroArtImg = document.getElementById("heroArtImg");
+
+  if (heroImagePath) {
+    heroArtImg.addEventListener("load", () => {
+      if (heroArtImg.naturalWidth > 0) {
+        heroVisual.classList.remove("no-hero-art");
       }
     });
 
-    logoImg.addEventListener("error", () => {
-      logoStage.classList.add("no-logo");
+    heroArtImg.addEventListener("error", () => {
+      heroVisual.classList.add("no-hero-art");
     });
 
-    logoImg.src = logoPath;
+    heroArtImg.src = heroImagePath;
 
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      logoStage.classList.remove("no-logo");
+    if (heroArtImg.complete && heroArtImg.naturalWidth > 0) {
+      heroVisual.classList.remove("no-hero-art");
     }
   }
 
-  // Botón principal de descarga de App Ink Point
+  // Botón principal de descarga de App Ink Point + ícono oficial
   const appBtn = document.getElementById("appDownloadBtn");
   appBtn.href = appDownload.url;
   document.getElementById("appBtnLabel").textContent = appDownload.label;
   document.getElementById("appBtnSublabel").textContent = appDownload.sublabel;
+
+  const appIconWrap = document.getElementById("appIconWrap");
+  const appIconImg = document.getElementById("appIconImg");
+  const appIconFallback = document.getElementById("appIconFallback");
+
+  if (appDownload.iconPath) {
+    const showAppIcon = () => {
+      appIconImg.hidden = false;
+      appIconFallback.style.display = "none";
+      appIconWrap.classList.add("has-app-icon");
+    };
+
+    appIconImg.addEventListener("load", () => {
+      if (appIconImg.naturalWidth > 0) {
+        showAppIcon();
+      }
+    });
+
+    appIconImg.addEventListener("error", () => {
+      appIconImg.hidden = true;
+      appIconFallback.style.display = "";
+      appIconWrap.classList.remove("has-app-icon");
+    });
+
+    appIconImg.src = appDownload.iconPath;
+
+    if (appIconImg.complete && appIconImg.naturalWidth > 0) {
+      showAppIcon();
+    }
+  }
+
+  const appHintEl = document.getElementById("appHint");
+  if (appDownload.hint && appDownload.hint.trim()) {
+    appHintEl.textContent = appDownload.hint;
+    appHintEl.hidden = false;
+  }
 
   // Ícono oficial de WhatsApp (burbuja con auricular)
   const whatsappIconSVG = `
@@ -100,5 +149,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     link.append(iconSpan, textSpan, arrowSpan);
     artistsContainer.appendChild(link);
+  });
+
+  // Botón de compartir / copiar enlace
+  const shareBtn = document.getElementById("shareBtn");
+  const shareBtnLabel = document.getElementById("shareBtnLabel");
+
+  shareBtn.addEventListener("click", async () => {
+    const shareData = {
+      title: `${studioTitleMain} ${studioTitleSub}`,
+      text: "Descarga Ink Point y cotiza tu próximo tatuaje en AKEN Tattoo Studio.",
+      url: window.location.href
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      shareBtn.classList.add("copied");
+      shareBtnLabel.textContent = "¡Enlace copiado!";
+      setTimeout(() => {
+        shareBtn.classList.remove("copied");
+        shareBtnLabel.textContent = "Compartir enlace";
+      }, 2200);
+    } catch {
+      window.prompt("Copia este enlace:", window.location.href);
+    }
   });
 });
