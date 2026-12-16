@@ -9,16 +9,13 @@ const STUDIO_CONFIG = {
   // Arte superior (logo + brochazo grafiti)
   heroImagePath: "./assets/hero-aken.jpg",
 
-  // Botón principal: App Ink Point
-  // Nota: asegúrate de que el archivo en Google Drive tenga permiso "Cualquier persona con el enlace"
+  // Botón principal: App Ink Point (descarga directa desde GitHub Releases)
   appDownload: {
     label: "DESCARGAR APP INK POINT",
     sublabel: "Acumula puntos, rangos y recompensas",
     hint: "Android • Si no descarga en Instagram, ábrelo en Chrome",
     iconPath: "./assets/ink-point-icon.png",
-    // Enlace de descarga directa de Google Drive
-    // (Enlace original de vista previa: https://drive.google.com/file/d/1XC2Sg5wFJPyru7PNO71M9aoHuKlYyzyi/view?usp=drive_link)
-    url: "https://drive.google.com/uc?export=download&id=1XC2Sg5wFJPyru7PNO71M9aoHuKlYyzyi"
+    url: "https://github.com/zaturotattoo-bit/aken-tattoo-bio/releases/download/v1.0.4/ink_point_1.0.4.apk"
   },
 
   // Botones de WhatsApp de los tatuadores
