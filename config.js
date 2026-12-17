@@ -19,7 +19,7 @@ const STUDIO_CONFIG = {
   },
 
   // Sección de tatuadores
-  artistsSectionLabel: "ARTISTAS • COTIZA O VE PORTAFOLIO",
+  artistsSectionLabel: "COTIZA TU TATUAJE",
   whatsappButtonLabel: "Cotizar por WhatsApp",
   instagramButtonLabel: "Portafolio IG",
 
