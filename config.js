@@ -18,24 +18,31 @@ const STUDIO_CONFIG = {
     url: "https://github.com/zaturotattoo-bit/aken-tattoo-bio/releases/download/v1.0.4/ink_point_1.0.4.apk"
   },
 
-  // Botones de WhatsApp de los tatuadores
+  // Sección de tatuadores
+  artistsSectionLabel: "ARTISTAS • COTIZA O VE PORTAFOLIO",
+  whatsappButtonLabel: "Cotizar por WhatsApp",
+  instagramButtonLabel: "Portafolio IG",
+
+  // Tarjetas de los tatuadores (WhatsApp + Instagram)
   // Formato internacional sin '+' ni espacios (Venezuela: 58 + número sin el 0 inicial)
   artists: [
     {
       name: "Jesús",
-      roleTag: "TATUADOR • WHATSAPP",
-      sublabel: "Cotizar por WhatsApp • Agendar Pieza",
+      roleTag: "TATUADOR",
       phone: "584141201691",
       message:
-        "Hola Jesús, vengo del link de AKEN Tattoo. Me gustaría cotizar un tatuaje:\n• Idea / referencia:\n• Zona del cuerpo:\n• Tamaño aprox. (cm):"
+        "Hola Jesús, vengo del link de AKEN Tattoo. Me gustaría cotizar un tatuaje:\n• Idea / referencia:\n• Zona del cuerpo:\n• Tamaño aprox. (cm):",
+      instagramHandle: "@jesusmre99",
+      instagramUrl: "https://www.instagram.com/jesusmre99/"
     },
     {
       name: "Arturo",
-      roleTag: "TATUADOR • WHATSAPP",
-      sublabel: "Cotizar por WhatsApp • Agendar Pieza",
+      roleTag: "TATUADOR",
       phone: "584123762611",
       message:
-        "Hola Arturo, vengo del link de AKEN Tattoo. Me gustaría cotizar un tatuaje:\n• Idea / referencia:\n• Zona del cuerpo:\n• Tamaño aprox. (cm):"
+        "Hola Arturo, vengo del link de AKEN Tattoo. Me gustaría cotizar un tatuaje:\n• Idea / referencia:\n• Zona del cuerpo:\n• Tamaño aprox. (cm):",
+      instagramHandle: "@aken_tattoo",
+      instagramUrl: "https://www.instagram.com/aken_tattoo/"
     }
   ]
 };
