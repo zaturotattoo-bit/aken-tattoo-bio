@@ -9,11 +9,13 @@ const STUDIO_CONFIG = {
   // Arte superior (logo + brochazo grafiti)
   heroImagePath: "./assets/hero-aken.jpg",
 
-  // Botón principal: App Ink Point (descarga directa desde GitHub Releases)
+  // Pase principal: App Ink Point (descarga directa desde GitHub Releases)
   appDownload: {
+    badge: "APP OFICIAL · ANDROID",
+    version: "v1.0.4",
     label: "DESCARGAR APP INK POINT",
-    sublabel: "Acumula puntos, rangos y recompensas",
-    hint: "Android • Si no descarga en Instagram, ábrelo en Chrome",
+    sublabel: "Puntos · Rangos · Recompensas",
+    hint: "¿En Instagram? Abre en Chrome para instalar el APK",
     iconPath: "./assets/ink-point-icon.png",
     url: "https://github.com/zaturotattoo-bit/aken-tattoo-bio/releases/download/v1.0.4/ink_point_1.0.4.apk"
   },
@@ -22,6 +24,14 @@ const STUDIO_CONFIG = {
   artistsSectionLabel: "COTIZA TU TATUAJE",
   whatsappButtonLabel: "Cotizar por WhatsApp",
   instagramButtonLabel: "Portafolio IG",
+
+  // Opciones del Cotizador Rápido interactivo
+  quoteBuilder: {
+    triggerLabel: "Armar cotización rápida",
+    triggerSublabel: "Elige zona y tamaño en 10 seg",
+    zones: ["Brazo", "Antebrazo", "Espalda", "Pecho", "Pierna", "Otra zona"],
+    sizes: ["Pequeño (5–10 cm)", "Mediano (10–20 cm)", "Grande (+20 cm)"]
+  },
 
   // Tarjetas de los tatuadores (WhatsApp + Instagram)
   // Formato internacional sin '+' ni espacios (Venezuela: 58 + número sin el 0 inicial)

@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AKEN Tattoo - Studio | Link in Bio</title>
   <meta name="description" content="Descarga la app Ink Point y cotiza tu próximo tatuaje por WhatsApp en AKEN Tattoo Studio." />
-  <meta name="theme-color" content="#070706" />
+  <meta name="theme-color" content="#060605" />
 
   <!-- Open Graph / Twitter Card para compartir en WhatsApp e Instagram -->
   <link rel="canonical" href="https://aken-tattoo-bio.vercel.app/" />
@@ -36,17 +36,26 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Textura urbana mate + grano + viñeta -->
-  <div class="bg-texture" aria-hidden="true"></div>
+  <a href="#contenido-principal" class="skip-link">Ir al contenido principal</a>
+
+  <!-- Fondo arquitectónico de estudio: cuadrícula stencil + grano fino + atmósfera -->
+  <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-grain" aria-hidden="true"></div>
   <div class="bg-vignette" aria-hidden="true"></div>
 
-  <main class="container">
-    <!-- Cabecera con el arte superior oficial de AKEN -->
+  <main id="contenido-principal" class="container">
+    <h1 class="sr-only" id="pageMainHeading">AKEN Tattoo - Studio</h1>
+
+    <!-- Cabecera editorial con el arte oficial de AKEN -->
     <header class="hero-header">
-      <div class="hero-visual no-hero-art" id="heroVisual">
+      <div class="hero-visual" id="heroVisual">
         <img
           id="heroArtImg"
+          src="./assets/hero-aken.jpg"
+          width="1024"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
           alt="AKEN Tattoo Studio"
           class="hero-art-img"
         />
@@ -60,7 +69,7 @@
 
       <!-- Insignia de estado estilo HUD -->
       <div class="status-cluster">
-        <div class="status-pill">
+        <div class="status-pill" role="status">
           <span class="status-dot" aria-hidden="true"></span>
           <span id="statusBadge">AGENDA ABIERTA</span>
           <span class="status-dot" aria-hidden="true"></span>
@@ -69,53 +78,95 @@
       </div>
     </header>
 
-    <!-- Sección de enlaces -->
-    <section class="actions-stack" aria-label="Enlaces principales">
-      <!-- Bloque Principal: Descargar App Ink Point -->
-      <div class="primary-action-group">
+    <!-- Sección 01: Pase oficial de App Ink Point -->
+    <section class="section-block" aria-label="Descargar aplicación Ink Point">
+      <div class="pass-group">
         <a
           id="appDownloadBtn"
-          href="#"
+          href="https://github.com/zaturotattoo-bit/aken-tattoo-bio/releases/download/v1.0.4/ink_point_1.0.4.apk"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-primary"
+          class="ink-pass"
         >
-          <span class="btn-icon app-icon-wrap" id="appIconWrap" aria-hidden="true">
-            <img id="appIconImg" alt="" class="app-icon-img" hidden />
-            <svg id="appIconFallback" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="2" width="12" height="20" rx="2.5" />
-              <path d="M12 7v7" />
-              <polyline points="9 11 12 14 15 11" />
-              <line x1="10" y1="18.5" x2="14" y2="18.5" />
-            </svg>
+          <span class="pass-shimmer" aria-hidden="true"></span>
+
+          <span class="pass-top-bar">
+            <span class="pass-badge" id="appBadge">APP OFICIAL · ANDROID</span>
+            <span class="pass-version" id="appVersion">v1.0.4</span>
           </span>
-          <span class="btn-text">
-            <span class="btn-title" id="appBtnLabel">DESCARGAR APP INK POINT</span>
-            <span class="btn-sub" id="appBtnSublabel">Acumula puntos, rangos y recompensas</span>
-          </span>
-          <span class="btn-arrow" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="8 7 17 7 17 16" />
-            </svg>
+
+          <span class="pass-body">
+            <span class="app-icon-wrap has-app-icon" id="appIconWrap" aria-hidden="true">
+              <img
+                id="appIconImg"
+                src="./assets/ink-point-icon.png"
+                width="512"
+                height="512"
+                decoding="async"
+                alt=""
+                class="app-icon-img"
+              />
+              <svg id="appIconFallback" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <path d="M12 7v7" />
+                <polyline points="9 11 12 14 15 11" />
+                <line x1="10" y1="18.5" x2="14" y2="18.5" />
+              </svg>
+            </span>
+
+            <span class="pass-text">
+              <span class="pass-title" id="appBtnLabel">DESCARGAR APP INK POINT</span>
+              <span class="pass-sub" id="appBtnSublabel">Puntos · Rangos · Recompensas</span>
+            </span>
+
+            <span class="pass-dl-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4v12" />
+                <polyline points="7 11 12 16 17 11" />
+                <line x1="5" y1="20" x2="19" y2="20" />
+              </svg>
+            </span>
           </span>
         </a>
+
         <p class="app-hint" id="appHint" hidden></p>
       </div>
+    </section>
 
-      <!-- Separador -->
-      <div class="divider">
-        <span id="artistsSectionLabel">COTIZA TU TATUAJE</span>
+    <!-- Sección 02: Fichas de artistas (Cotizar por WhatsApp + Portafolio IG) -->
+    <section class="section-block" aria-labelledby="artistsSectionLabel">
+      <div class="section-divider">
+        <span class="divider-line" aria-hidden="true"></span>
+        <span class="divider-label" id="artistsSectionLabel">COTIZA TU TATUAJE</span>
+        <span class="divider-line" aria-hidden="true"></span>
       </div>
 
-      <!-- Tarjetas modulares de WhatsApp para los tatuadores -->
       <div id="artistsContainer" class="artists-list"></div>
+
+      <!-- Acceso opcional al Cotizador Rápido interactivo -->
+      <button type="button" id="openQuoteBtn" class="quote-trigger">
+        <span class="quote-trigger-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+        </span>
+        <span class="quote-trigger-text">
+          <span class="quote-trigger-title" id="quoteTriggerLabel">Armar cotización rápida</span>
+          <span class="quote-trigger-sub" id="quoteTriggerSublabel">Elige zona y tamaño en 10 seg</span>
+        </span>
+        <span class="quote-trigger-chevron" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </span>
+      </button>
     </section>
 
     <!-- Pie discreto + botón de compartir -->
     <footer class="site-footer">
       <button type="button" id="shareBtn" class="share-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="18" cy="5" r="3" />
           <circle cx="6" cy="12" r="3" />
           <circle cx="18" cy="19" r="3" />
@@ -127,6 +178,73 @@
       <span class="footer-brand" id="footerBrand">© AKEN TATTOO STUDIO</span>
     </footer>
   </main>
+
+  <!-- Hoja modal interactiva: Cotizador Rápido -->
+  <div id="quoteModalBackdrop" class="sheet-backdrop" hidden>
+    <div
+      id="quoteDialog"
+      class="quote-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quoteSheetTitle"
+    >
+      <div class="sheet-grabber" aria-hidden="true"></div>
+
+      <div class="sheet-head">
+        <div>
+          <span class="sheet-kicker">COTIZADOR DIRECTO</span>
+          <h2 id="quoteSheetTitle" class="sheet-title">ARMA TU MENSAJE</h2>
+        </div>
+        <button type="button" id="closeQuoteBtn" class="sheet-close" aria-label="Cerrar cotizador">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="quoteForm" class="sheet-form" novalidate>
+        <fieldset class="field-group">
+          <legend class="field-label">1. Tatuador</legend>
+          <div id="quoteArtistChips" class="chip-grid chip-grid-2"></div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="field-label">2. Zona del cuerpo</legend>
+          <div id="quoteZoneChips" class="chip-grid chip-grid-3"></div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="field-label">3. Tamaño aproximado</legend>
+          <div id="quoteSizeChips" class="chip-grid chip-grid-1"></div>
+        </fieldset>
+
+        <div class="field-group">
+          <label for="quoteIdeaInput" class="field-label">4. Idea o estilo <span class="field-optional">(opcional)</span></label>
+          <input
+            type="text"
+            id="quoteIdeaInput"
+            class="field-input"
+            maxlength="140"
+            placeholder="Ej. León blackwork, lettering, fecha..."
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="submit" class="sheet-submit" id="quoteSubmitBtn">
+          <span class="sheet-submit-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.019c0 1.765.462 3.488 1.339 5.008L2 22l5.098-1.337a9.973 9.973 0 0 0 4.933 1.302h.004c5.524 0 10.019-4.494 10.019-10.019A9.96 9.96 0 0 0 19.12 4.93 9.95 9.95 0 0 0 12.031 2zm0 18.273h-.003a8.268 8.268 0 0 1-4.219-1.157l-.302-.179-3.025.793.807-2.949-.197-.313a8.245 8.245 0 0 1-1.266-4.449c0-4.566 3.715-8.28 8.283-8.28 2.212 0 4.291.862 5.854 2.428a8.234 8.234 0 0 1 2.422 5.858c-.002 4.566-3.717 8.248-8.353 8.248zm4.544-6.205c-.249-.125-1.474-.727-1.702-.81-.229-.083-.395-.125-.561.125-.166.249-.644.81-.79.977-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.387-1.726-.145-.249-.015-.384.109-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.351-.769-1.85-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.229.249-.873.852-.873 2.078 0 1.226.893 2.411 1.018 2.577.125.166 1.758 2.685 4.259 3.765.595.257 1.06.41 1.422.525.598.19 1.142.163 1.572.099.48-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.229-.166-.478-.291z"/>
+            </svg>
+          </span>
+          <span id="quoteSubmitLabel">Enviar por WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Región accesible de notificaciones breves -->
+  <div id="liveToast" class="live-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
