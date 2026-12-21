@@ -860,11 +860,154 @@ button {
   background: var(--accent-soft);
 }
 
+.footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .footer-brand {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--text-subtle);
+}
+
+.footer-sep {
+  color: var(--text-subtle);
+}
+
+.footer-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 6px 4px;
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+.footer-link:hover {
+  color: var(--accent-bright);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   SUBPÁGINA: POLÍTICA DE PRIVACIDAD
+   ========================================================= */
+.policy-container {
+  gap: var(--space-4);
+}
+
+.policy-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-btn);
+  background: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: border-color var(--dur-hover), background-color var(--dur-hover), color var(--dur-hover);
+}
+
+.back-link:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+.policy-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+}
+
+.policy-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.policy-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+}
+
+.policy-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.25rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.02;
+  color: var(--text-primary);
+}
+
+.policy-updated {
+  font-size: 0.8125rem;
+  color: var(--text-subtle);
+}
+
+.policy-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(24, 23, 20, 0.94) 0%, rgba(14, 13, 11, 0.97) 100%);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.policy-section h2 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-bright);
+  margin-bottom: 6px;
+}
+
+.policy-section p,
+.policy-section li {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.policy-section strong {
+  color: var(--text-primary);
+}
+
+.policy-section ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inline-link {
+  color: var(--accent-bright);
+  text-decoration: underline;
 }
 
 /* =========================================================
