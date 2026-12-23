@@ -12,12 +12,12 @@ const STUDIO_CONFIG = {
   // Pase principal: App Ink Point (descarga directa desde GitHub Releases)
   appDownload: {
     badge: "APP OFICIAL · ANDROID",
-    version: "v1.0.4",
+    version: "v1.0.5",
     label: "DESCARGAR APP INK POINT",
     sublabel: "Puntos · Rangos · Recompensas",
     hint: "¿En Instagram? Abre en Chrome para instalar el APK",
     iconPath: "./assets/ink-point-icon.png",
-    url: "https://github.com/zaturotattoo-bit/aken-tattoo-bio/releases/download/v1.0.4/ink_point_1.0.4.apk"
+    url: "https://github.com/zaturotattoo-bit/aken-tattoo-bio/releases/download/1.0.5/ink_point_1.0.5.1.apk"
   },
 
   // Sección de tatuadores
